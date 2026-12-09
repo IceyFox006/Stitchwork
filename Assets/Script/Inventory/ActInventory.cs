@@ -9,7 +9,7 @@ using UnityEngine;
 public class ActInventory : MonoBehaviour
 {
     [SerializeField]
-    private InventoryData _inventory;
+    private InventoryData _data;
 
     //SIMULATION
     [SerializeField, BoxGroup("Simulation")]
@@ -23,32 +23,32 @@ public class ActInventory : MonoBehaviour
 
     #region GS
 
-    public InventoryData Inventory { get => _inventory; set => _inventory = value; }
+    public InventoryData Data { get => _data; set => _data = value; }
     #endregion
 
     #region Inspector
     [Button("Add To Stack")]
     private void SimAddToStack()
-    => _inventory.AddToStack(new ItemStack(_simItem, _simAmount));
+    => _data.AddToStack(new ItemStack(_simItem, _simAmount));
     [Button("Remove From Stack")]
     private void SimRemoveFromStack()
-        => _inventory.RemoveFromStack(_simIndex, _simAmount);
+        => _data.RemoveFromStack(_simIndex, _simAmount);
 
     [Button("Drop Stack")]
     private void SimDropStack()
-        => _inventory.DropStack(_simIndex);
+        => _data.DropStack(_simIndex);
 
     [Button("Drop Inventory")]
     private void SimDropInventory()
-        => _inventory.DropInventory();
+        => _data.DropInventory();
 
     [Button("Transfer Stack")]
     private void SimTransferStack()
-        => _inventory.TransferStack(_simInventory.Inventory, _simIndex, _simAmount);
+        => _data.TransferStack(_simInventory.Data, _simIndex, _simAmount);
 
     [Button("Transfer Inventory")]
     private void SimTransferInventory()
-        => _inventory.TransferInventory(_simInventory.Inventory);
+        => _data.TransferInventory(_simInventory.Data);
 
     //ON VALUE CHANGED
     private void OnVC_SimInventory()

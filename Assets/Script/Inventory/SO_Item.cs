@@ -17,9 +17,12 @@ public class SO_Item : ScriptableObject
     private string _description;
     [SerializeField, BoxGroup("General"), Tooltip("How many items can be contained in a single stack.")]
     private int _stackSize;
+    [SerializeField, ShowAssetPreview]
+    private Sprite _icon;
 
     #region GS
     public int StackSize { get => _stackSize; }
     public string Name { get => _name; }
+    public Sprite Icon { get => _icon; }
     #endregion
 }

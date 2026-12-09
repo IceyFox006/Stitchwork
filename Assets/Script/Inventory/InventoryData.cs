@@ -17,9 +17,12 @@ public class InventoryData
     [SerializeField]
     private List<ItemStack> _items;
 
+    private Action<ItemStack> onNewStack;
+
 
     #region GS
     public List<ItemStack> Items { get => _items; }
+    public Action<ItemStack> OnNewStack { get => onNewStack; set => onNewStack = value; }
     #endregion
 
     #region Add
@@ -44,6 +47,7 @@ public class InventoryData
         if (!AtStackCapacity())
         {
             _items.Add(new ItemStack(stack));
+            onNewStack.Invoke(stack);
             return 0;
         }
         else
@@ -61,7 +65,7 @@ public class InventoryData
         if (!InBounds(index)) return;
         if (_items[index].Amount < amount) return;
 
-        _items[index].Amount -= amount;
+        _items[index].Remove(amount);//_items[index].Amount -= amount;
         if (_items[index].Amount <= 0)
             DropStack(index);
     }
@@ -144,7 +148,7 @@ public class ItemStack
     private SO_Item _item;
     [SerializeField]
     private int _amount = 1;
-
+    
     #region GS
     public int Amount 
         {   get => _amount; set => _amount = Mathf.Clamp(value, 0, _item.StackSize); }
@@ -168,6 +172,17 @@ public class ItemStack
         int remainder = (_amount + a) - Item.StackSize;
         Amount += a;
         return (remainder < 0)? 0 : remainder;
+    }
+
+    //If the amaunt to remove is not greater than the item amount, remove that amount.
+    public void Remove(int a)
+    {
+        if (a > _amount)
+        {
+            Debug.LogError("Remove amount is greater than item amount. Cannot remove.");
+            return;
+        }
+        Amount -= a;
     }
 
     //Returns true if the stack is full.
