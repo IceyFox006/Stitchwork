@@ -18,11 +18,13 @@ public class InventoryData
     private List<ItemStack> _items;
 
     private Action<ItemStack> onNewStack;
+    private Action<int> onDropStack;
 
 
     #region GS
     public List<ItemStack> Items { get => _items; }
     public Action<ItemStack> OnNewStack { get => onNewStack; set => onNewStack = value; }
+    public Action<int> OnDropStack { get => onDropStack; set => onDropStack = value; }
     #endregion
 
     #region Add
@@ -74,7 +76,7 @@ public class InventoryData
     public void DropStack(int index)
     {
         if (!InBounds(index)) return;
-
+        onDropStack.Invoke(index);
         _items.RemoveAt(index);
     }
 

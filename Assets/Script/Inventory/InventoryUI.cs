@@ -1,6 +1,8 @@
-using NaughtyAttributes;
-using UnityEngine;
 using MarUtility.ExecutionManagement;
+using NaughtyAttributes;
+using NUnit.Framework;
+using System.Collections.Generic;
+using UnityEngine;
 
 public class InventoryUI : Manager
 {
@@ -10,6 +12,9 @@ public class InventoryUI : Manager
     private GameObject _slotPrefab;
     [SerializeField, Required]
     private Transform _slotHolder;
+
+    [SerializeField, ReadOnly]
+    private List<ItemSlotUI> slots = new List<ItemSlotUI>();
 
     public override void Initialize()
     {
@@ -23,8 +28,10 @@ public class InventoryUI : Manager
         }
 
         inventory.Data.OnNewStack += SpawnSlot;
+        inventory.Data.OnDropStack += DespawnSlot;
     }
 
+    //Spawns a new inventory slot.
     public void SpawnSlot(ItemStack stack)
     {
         ItemSlotUI slot = Instantiate(_slotPrefab, _slotHolder).GetComponent<ItemSlotUI>();
@@ -38,5 +45,20 @@ public class InventoryUI : Manager
         }
 
         slot.Link(stack.Amount, stack.Item.Icon);
+        slots.Add(slot);
+    }
+    
+    //Despawns an inventory slot.
+
+    public void DespawnSlot(int index)
+    {
+        Destroy(slots[index].gameObject);
+        slots.RemoveAt(index);
+    }
+
+    private void OnDestroy()
+    {
+        inventory.Data.OnNewStack -= SpawnSlot;
+        inventory.Data.OnDropStack -= DespawnSlot;
     }
 }

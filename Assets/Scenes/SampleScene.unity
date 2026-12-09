@@ -756,6 +756,7 @@ MonoBehaviour:
   inventory: {fileID: 0}
   _slotPrefab: {fileID: 4645489706496722485, guid: 21a8a9670a27f3f46af43e4636663bae, type: 3}
   _slotHolder: {fileID: 1310389081}
+  slots: []
 --- !u!1 &1262423602
 GameObject:
   m_ObjectHideFlags: 0
@@ -860,7 +861,7 @@ MonoBehaviour:
     m_Right: 0
     m_Top: 0
     m_Bottom: 0
-  m_ChildAlignment: 1
+  m_ChildAlignment: 0
   m_StartCorner: 0
   m_StartAxis: 0
   m_CellSize: {x: 120, y: 120}
