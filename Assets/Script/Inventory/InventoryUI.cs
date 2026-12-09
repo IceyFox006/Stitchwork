@@ -1,6 +1,10 @@
+/*
+ * Marlow Greenan
+ * Created:         12/08/2026
+ * Last Updated:    12/08/2026
+ */
 using MarUtility.ExecutionManagement;
 using NaughtyAttributes;
-using NUnit.Framework;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -16,6 +20,10 @@ public class InventoryUI : Manager
     [SerializeField, ReadOnly]
     private List<ItemSlotUI> slots = new List<ItemSlotUI>();
 
+    #region GS
+    public ActInventory Inventory { get => inventory; }
+    #endregion
+
     public override void Initialize()
     {
         inventory = GetComponentInParent<ActInventory>();
@@ -29,6 +37,11 @@ public class InventoryUI : Manager
 
         inventory.Data.OnNewStack += SpawnSlot;
         inventory.Data.OnDropStack += DespawnSlot;
+    }
+    private void OnDestroy()
+    {
+        inventory.Data.OnNewStack -= SpawnSlot;
+        inventory.Data.OnDropStack -= DespawnSlot;
     }
 
     //Spawns a new inventory slot.
@@ -44,6 +57,7 @@ public class InventoryUI : Manager
             return;
         }
 
+        slot.Initialize(this, slots.Count);
         slot.Link(stack.Amount, stack.Item.Icon);
         slots.Add(slot);
     }
@@ -54,11 +68,5 @@ public class InventoryUI : Manager
     {
         Destroy(slots[index].gameObject);
         slots.RemoveAt(index);
-    }
-
-    private void OnDestroy()
-    {
-        inventory.Data.OnNewStack -= SpawnSlot;
-        inventory.Data.OnDropStack -= DespawnSlot;
     }
 }

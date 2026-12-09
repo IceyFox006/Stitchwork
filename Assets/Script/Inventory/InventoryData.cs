@@ -1,7 +1,7 @@
 /*
  * Marlow Greenan
  * Created:         11/04/2026
- * Last Updated:    11/30/2025
+ * Last Updated:    12/08/2026
  */
 using NaughtyAttributes;
 using System;
@@ -150,11 +150,18 @@ public class ItemStack
     private SO_Item _item;
     [SerializeField]
     private int _amount = 1;
+
+    private Action<int> onAmountChange;
     
     #region GS
     public int Amount 
-        {   get => _amount; set => _amount = Mathf.Clamp(value, 0, _item.StackSize); }
+        {   get => _amount;
+            set {   _amount = Mathf.Clamp(value, 0, _item.StackSize);
+                    onAmountChange.Invoke(_amount);
+                }
+        }
     public SO_Item Item { get => _item; }
+    public Action<int> OnAmountChange { get => onAmountChange; set => onAmountChange = value; }
     #endregion
 
     public ItemStack(ItemStack stack)

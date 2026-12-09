@@ -1,7 +1,7 @@
 /*
  * Marlow Greenan
  * Created: 10/27/2026
- * Last Updated: 10/27/2026 by Marlow Greenan
+ * Last Updated: 12/08/2026 by Marlow Greenan
  * 
  * Contains data relevant to all items.
  */
